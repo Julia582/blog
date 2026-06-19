@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}All Stories - What Growing Up Taught Me{% endblock %}
+
+{% block content %}
+<!-- Header Section -->
+<section class="max-w-6xl mx-auto px-6 pt-16 pb-8 md:pt-24 text-center relative z-10">
+    <h1 class="font-outfit font-extrabold text-4xl md:text-6xl text-slate-900 tracking-tight leading-none mb-4">
+        The Journal <span class="text-gradient">Archive.</span>
+    </h1>
+    <p class="text-slate-600 text-base md:text-lg font-light max-w-xl mx-auto leading-relaxed">
+        A collection of thoughts, essays, and stories on life lessons, growth, memories, and seeking daily inspiration.
+    </p>
+</section>
+
+<!-- Filter Tabs Section -->
+<section class="max-w-6xl mx-auto px-6 mb-12 relative z-10">
+    <div class="flex justify-center">
+        <div class="glassmorphism rounded-full p-1.5 flex gap-1 sm:gap-2 overflow-x-auto max-w-full font-outfit text-xs sm:text-sm whitespace-nowrap">
+            <button onclick="filterCategory('all')" id="tab-all" class="tab-btn px-4 sm:px-6 py-2 rounded-full font-medium transition-all duration-300 bg-slate-200/80 text-slate-900 shadow-sm border border-slate-350/50">
+                All Stories
+            </button>
+            <button onclick="filterCategory('Growth')" id="tab-Growth" class="tab-btn px-4 sm:px-6 py-2 rounded-full font-medium text-slate-600 hover:text-slate-900 transition-all duration-300">
+                Personal Growth
+            </button>
+            <button onclick="filterCategory('Lessons')" id="tab-Lessons" class="tab-btn px-4 sm:px-6 py-2 rounded-full font-medium text-slate-600 hover:text-slate-900 transition-all duration-300">
+                Lessons
+            </button>
+            <button onclick="filterCategory('Inspiration')" id="tab-Inspiration" class="tab-btn px-4 sm:px-6 py-2 rounded-full font-medium text-slate-600 hover:text-slate-900 transition-all duration-300">
+                Inspiration
+            </button>
+            <button onclick="filterCategory('Memories')" id="tab-Memories" class="tab-btn px-4 sm:px-6 py-2 rounded-full font-medium text-slate-600 hover:text-slate-900 transition-all duration-300">
+                Memories
+            </button>
+            <button onclick="filterCategory('Travel')" id="tab-Travel" class="tab-btn px-4 sm:px-6 py-2 rounded-full font-medium text-slate-600 hover:text-slate-900 transition-all duration-300">
+                Travel
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- Stories Grid -->
+<section class="max-w-6xl mx-auto px-6 py-6 relative z-10 min-h-[400px]">
+    <div id="stories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for post in posts %}
+        <article data-category="{{ post.category }}" class="post-card glassmorphism rounded-3xl overflow-hidden flex flex-col group hover:-translate-y-2 hover:border-slate-300/80 transition-all duration-300 animate-fade-in-up">
+            <!-- Card Image -->
+            <div class="h-52 overflow-hidden relative">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-50 via-transparent to-transparent opacity-90 z-10"></div>
+                <img src="{{ post.cover_image }}" alt="{{ post.title }}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                <span class="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold font-outfit uppercase tracking-wider">
+                    {{ post.category }}
+                </span>
+            </div>
+            
+            <!-- Card Details -->
+            <div class="p-6 flex-grow flex flex-col justify-between bg-white/40">
+                <div>
+                    <!-- Date & Read time -->
+                    <div class="flex items-center gap-3 text-xs text-slate-500 font-outfit mb-3">
+                        <span>{{ post.date }}</span>
+                        <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                        <span>{{ post.read_time }}</span>
+                    </div>
+                    <!-- Title -->
+                    <h2 class="font-outfit font-bold text-xl text-slate-900 group-hover:text-indigo-650 transition-colors duration-300 mb-3 leading-snug">
+                        <a href="/stories/{{ post.slug }}">{{ post.title }}</a>
+                    </h2>
+                    <!-- Excerpt -->
+                    <p class="text-slate-600 text-sm font-light leading-relaxed mb-6">
+                        {{ post.excerpt }}
+                    </p>
+                </div>
+                <!-- Link -->
+                <a href="/stories/{{ post.slug }}" class="text-indigo-600 hover:text-indigo-500 text-xs font-bold font-outfit uppercase tracking-wider flex items-center gap-1 group/btn mt-auto">
+                    Read Story 
+                    <svg class="w-3.5 h-3.5 transform group-hover/btn:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+
+    <!-- Empty state for no articles in category -->
+    <div id="empty-state" class="hidden text-center py-20">
+        <svg class="w-16 h-16 text-slate-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+        <h3 class="font-outfit font-semibold text-xl text-slate-900 mb-2">No Stories Found</h3>
+        <p class="text-slate-500 text-sm font-light max-w-sm mx-auto">There are no journal entries matching this category at the moment. Check back soon!</p>
+    </div>
+</section>
+
+<!-- Filtering Script -->
+<script>
+    function filterCategory(category) {
+        const cards = document.querySelectorAll('.post-card');
+        const tabs = document.querySelectorAll('.tab-btn');
+        const emptyState = document.getElementById('empty-state');
+        let matchedCount = 0;
+
+        // Update tabs active styling
+        tabs.forEach(tab => {
+            if (tab.id === `tab-${category}`) {
+                tab.classList.add('bg-slate-200/80', 'text-slate-900', 'shadow-sm', 'border', 'border-slate-350/50');
+                tab.classList.remove('text-slate-600', 'hover:text-slate-900');
+            } else {
+                tab.classList.remove('bg-slate-200/80', 'text-slate-900', 'shadow-sm', 'border', 'border-slate-350/50');
+                tab.classList.add('text-slate-600', 'hover:text-slate-900');
+            }
+        });
+
+        // Filter cards
+        cards.forEach(card => {
+            const cardCategory = card.getAttribute('data-category');
+            if (category === 'all' || cardCategory === category) {
+                card.style.display = 'flex';
+                matchedCount++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        // Show/hide empty state
+        if (matchedCount === 0) {
+            emptyState.classList.remove('hidden');
+        } else {
+            emptyState.classList.add('hidden');
+        }
+    }
+
+    // Read URL query parameter for category landing page linking (from footer links)
+    document.addEventListener("DOMContentLoaded", () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const cat = urlParams.get('cat');
+        if (cat) {
+            filterCategory(cat);
+        }
+    });
+</script>
+{% endblock %}

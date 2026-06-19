@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Growing Up - Personal Life Reflections{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="max-w-6xl mx-auto px-6 pt-20 pb-16 md:pt-32 md:pb-24 text-center relative z-10">
+    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-700 text-xs font-semibold uppercase tracking-wider mb-6 animate-pulse">
+        <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+        Exploring the Art of Becoming
+    </div>
+    
+    <h1 class="font-outfit font-extrabold text-4xl sm:text-5xl md:text-7xl text-slate-900 tracking-tight leading-tight max-w-4xl mx-auto mb-6">
+        What Growing Up <br class="hidden sm:inline">
+        <span class="text-gradient">Taught Me.</span>
+    </h1>
+    
+    <p class="text-slate-600 text-base md:text-xl font-light max-w-2xl mx-auto leading-relaxed mb-10">
+        A sanctuary of written reflections documenting the silent shifts, hard-won lessons, and beautiful moments that define the journey of growing older.
+    </p>
+    
+    <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+        <a href="/stories" class="btn-gradient px-8 py-3.5 rounded-full text-sm font-semibold tracking-wide w-full sm:w-auto text-center text-white">
+            Read the Stories
+        </a>
+        <a href="/about" class="px-8 py-3.5 rounded-full text-sm font-semibold tracking-wide w-full sm:w-auto text-center border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 text-slate-800 transition-all duration-300 shadow-sm">
+            About the Author
+        </a>
+    </div>
+</section>
+
+<!-- Inspiring Quote Section -->
+<section class="max-w-4xl mx-auto px-6 py-12 relative z-10">
+    <div class="glassmorphism rounded-3xl p-8 md:p-12 text-center relative overflow-hidden group">
+        <!-- Accent Glow behind quote -->
+        <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-purple-500/10 blur-2xl group-hover:bg-purple-500/20 transition-all duration-500"></div>
+        
+        <!-- Big decorative quote marks -->
+        <span class="absolute top-4 left-6 text-indigo-500/10 font-serif text-8xl pointer-events-none select-none">“</span>
+        
+        <blockquote class="font-serif italic text-xl md:text-2xl text-slate-800 leading-relaxed mb-6 relative z-10">
+            Growing up is not the removal of youth, but the slow collection of wisdom. It is learning that the destination is a myth, and the winding road is the only home we will ever have.
+        </blockquote>
+        
+        <cite class="font-outfit font-medium text-sm text-gradient uppercase tracking-widest block relative z-10">
+            — Personal Journal, Entry 42
+        </cite>
+    </div>
+</section>
+
+<!-- Featured Stories Section -->
+<section class="max-w-6xl mx-auto px-6 py-16 relative z-10">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
+        <div>
+            <h2 class="font-outfit font-bold text-3xl text-slate-900 tracking-tight">Featured Reflections</h2>
+            <p class="text-slate-500 text-sm mt-1">Handpicked stories that capture the core lessons of the journey.</p>
+        </div>
+        <a href="/stories" class="text-indigo-600 hover:text-indigo-500 text-sm font-semibold flex items-center gap-1 group transition-colors duration-300">
+            View all stories 
+            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+        </a>
+    </div>
+
+    <!-- Grid of Blog Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {% for post in posts %}
+        <article class="glassmorphism rounded-3xl overflow-hidden flex flex-col group hover:-translate-y-2 hover:border-slate-300/80 transition-all duration-300">
+            <!-- Card Image Container -->
+            <div class="h-56 overflow-hidden relative">
+                <!-- Background overlay -->
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-50 via-transparent to-transparent opacity-90 z-10"></div>
+                <!-- Image -->
+                <img src="{{ post.cover_image }}" alt="{{ post.title }}" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+                <!-- Category Tag -->
+                <span class="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold font-outfit uppercase tracking-wider">
+                    {{ post.category }}
+                </span>
+            </div>
+            
+            <!-- Card Details -->
+            <div class="p-6 flex-grow flex flex-col justify-between bg-white/40">
+                <div>
+                    <!-- Meta info -->
+                    <div class="flex items-center gap-3 text-xs text-slate-500 font-outfit mb-3">
+                        <span>{{ post.date }}</span>
+                        <span class="w-1 h-1 rounded-full bg-slate-300"></span>
+                        <span>{{ post.read_time }}</span>
+                    </div>
+                    <!-- Title -->
+                    <h3 class="font-outfit font-bold text-xl text-slate-900 group-hover:text-indigo-600 transition-colors duration-300 mb-3 leading-snug">
+                        <a href="/stories/{{ post.slug }}">{{ post.title }}</a>
+                    </h3>
+                    <!-- Excerpt -->
+                    <p class="text-slate-600 text-sm font-light leading-relaxed mb-6 line-clamp-3">
+                        {{ post.excerpt }}
+                    </p>
+                </div>
+                <!-- Link -->
+                <a href="/stories/{{ post.slug }}" class="text-indigo-600 hover:text-indigo-500 text-xs font-bold font-outfit uppercase tracking-wider flex items-center gap-1 group/btn mt-auto">
+                    Read Post 
+                    <svg class="w-3.5 h-3.5 transform group-hover/btn:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Image Banner Section -->
+<section class="max-w-6xl mx-auto px-6 py-12 relative z-10">
+    <div class="h-96 md:h-[450px] rounded-3xl overflow-hidden relative flex items-center justify-center border border-slate-200 group shadow-lg">
+        <!-- Dark Overlay - kept darker for readable white text over banner image -->
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-950/70 to-indigo-950/40 z-10"></div>
+        <!-- Background Image -->
+        <img src="/static/images/banner_home.jpg" alt="Path representing the journey of life" class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+        
+        <!-- Interactive Elements: Glow -->
+        <div class="absolute top-1/2 left-1/4 -translate-y-1/2 w-64 h-64 rounded-full bg-indigo-500/20 blur-3xl z-10"></div>
+        
+        <!-- Banner Content -->
+        <div class="relative z-20 text-center max-w-2xl px-6">
+            <span class="font-outfit font-semibold text-xs uppercase tracking-widest text-indigo-300 mb-4 block">The Road Ahead</span>
+            <h2 class="font-outfit font-extrabold text-3xl md:text-5xl text-white tracking-tight mb-6 leading-tight">
+                Every step is an act of creation.
+            </h2>
+            <p class="text-slate-200 font-light text-sm md:text-base leading-relaxed mb-8">
+                The lessons we carry shape the paths we choose. Share in the journey, write your own truths, and embrace the unfolding story of who you are.
+            </p>
+            <a href="/about" class="btn-gradient px-8 py-3.5 rounded-full text-xs font-bold tracking-wider uppercase inline-block text-white">
+                My Story & Timeline
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

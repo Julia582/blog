@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}About Me - What Growing Up Taught Me{% endblock %}
+
+{% block content %}
+<!-- Main Layout Profile Section -->
+<section class="max-w-6xl mx-auto px-6 pt-16 md:pt-24 pb-12 relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Photo Card (4 cols) -->
+        <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-sm aspect-square rounded-3xl overflow-hidden border border-slate-200 group shadow-2xl">
+                <!-- Outer glow and gradients -->
+                <div class="absolute inset-0 bg-gradient-to-tr from-indigo-500/20 via-transparent to-pink-500/20 opacity-60 z-10"></div>
+                <!-- Profile Image / Artistic representation -->
+                <img src="/static/images/cover_growing_up.jpg" alt="Artistic representation of Julia" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                <!-- Floating Card Detail -->
+                <div class="absolute bottom-6 left-6 right-6 glassmorphism rounded-2xl p-4 z-20 border border-slate-200/50">
+                    <h3 class="font-outfit font-bold text-slate-900 text-base">Julia</h3>
+                    <p class="text-xs text-indigo-650 font-medium">Author & Life Explorer</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Description (7 cols) -->
+        <div class="lg:col-span-7">
+            <span class="font-outfit font-semibold text-xs uppercase tracking-widest text-gradient mb-2 block">The Face Behind The Ink</span>
+            <h1 class="font-outfit font-extrabold text-4xl md:text-5xl text-slate-900 tracking-tight leading-none mb-6">
+                My Story.
+            </h1>
+            <div class="text-slate-650 font-light text-base md:text-lg leading-relaxed space-y-6">
+                <p>
+                    Hello there, I'm Julia. I started this blog as a space to slow down, catalog my thoughts, and make sense of the erratic experience we call "growing up".
+                </p>
+                <p>
+                    For the longest time, I believed that adulthood was a final milestone—a place of absolute clarity, confidence, and certainty. But over the years, I've realized that the beauty of life lies in its unpredictability, in the lessons hidden behind failure, and in the magic of quiet, ordinary afternoons.
+                </p>
+                <p>
+                    This website is my digital sandbox. It is where I write about travel, mindfulness, transitions, and the constant, quiet process of shedding old habits to build a more authentic life. Thank you for joining me on this winding path.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Personal Timeline Section -->
+<section class="max-w-4xl mx-auto px-6 py-16 relative z-10 border-t border-slate-200/60">
+    <h2 class="font-outfit font-bold text-3xl text-slate-900 text-center mb-12 tracking-tight">The Growth Timeline</h2>
+    
+    <div class="relative border-l border-slate-200/60 pl-6 sm:pl-8 space-y-12 max-w-2xl mx-auto">
+        <!-- Milestone 1 -->
+        <div class="relative">
+            <!-- Timeline dot -->
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-indigo-500 ring-4 ring-slate-50"></span>
+            <span class="font-outfit font-bold text-xs text-indigo-650 uppercase tracking-widest block mb-1">2018 — The Spark</span>
+            <h3 class="font-outfit font-bold text-xl text-slate-900 mb-2">First Journal Entry</h3>
+            <p class="text-slate-600 text-sm font-light leading-relaxed">
+                Began cataloging daily thoughts, realizing that writing down memories is the only way to hold onto the texture of fast-fleeing days.
+            </p>
+        </div>
+        
+        <!-- Milestone 2 -->
+        <div class="relative">
+            <!-- Timeline dot -->
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-purple-500 ring-4 ring-slate-50"></span>
+            <span class="font-outfit font-bold text-xs text-purple-600 uppercase tracking-widest block mb-1">2021 — The Pivot</span>
+            <h3 class="font-outfit font-bold text-xl text-slate-900 mb-2">Embracing the Setbacks</h3>
+            <p class="text-slate-600 text-sm font-light leading-relaxed">
+                Experienced a major creative and career collapse. It was the hardest year of my life, but it taught me that failure is a redirect, not an end.
+            </p>
+        </div>
+
+        <!-- Milestone 3 -->
+        <div class="relative">
+            <!-- Timeline dot -->
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-pink-500 ring-4 ring-slate-50"></span>
+            <span class="font-outfit font-bold text-xs text-pink-600 uppercase tracking-widest block mb-1">2024 — The Leap</span>
+            <h3 class="font-outfit font-bold text-xl text-slate-900 mb-2">Stepping Into The Unknown</h3>
+            <p class="text-slate-600 text-sm font-light leading-relaxed">
+                Packed up and moved across the country alone. Stepping out of my comfort zone proved to be the ultimate catalyst for personal renewal.
+            </p>
+        </div>
+
+        <!-- Milestone 4 -->
+        <div class="relative">
+            <!-- Timeline dot -->
+            <span class="absolute -left-[31px] sm:-left-[39px] top-1.5 w-4 h-4 rounded-full bg-gradient-to-tr from-indigo-500 to-pink-500 ring-4 ring-slate-50"></span>
+            <span class="font-outfit font-bold text-xs text-indigo-700 uppercase tracking-widest block mb-1">2026 — Present</span>
+            <h3 class="font-outfit font-bold text-xl text-slate-900 mb-2">Sharing The Reflections</h3>
+            <p class="text-slate-600 text-sm font-light leading-relaxed">
+                Launched "What Growing Up Taught Me" to create a community space for sharing authentic life stories and lessons.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Hobbies & Hobbies Grid -->
+<section class="max-w-5xl mx-auto px-6 py-16 relative z-10 border-t border-slate-200/60">
+    <h2 class="font-outfit font-bold text-3xl text-slate-900 text-center mb-12 tracking-tight">Things That Bring Me Joy</h2>
+    
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <!-- Hobby 1 -->
+        <div class="glassmorphism rounded-2xl p-6 text-center group hover:border-slate-350 transition-all duration-300 bg-white/40">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-600 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            </div>
+            <h4 class="font-outfit font-semibold text-slate-900 text-base">Reading</h4>
+            <p class="text-xs text-slate-500 mt-1 font-light">Particularly philosophy & essays</p>
+        </div>
+
+        <!-- Hobby 2 -->
+        <div class="glassmorphism rounded-2xl p-6 text-center group hover:border-slate-350 transition-all duration-300 bg-white/40">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path></svg>
+            </div>
+            <h4 class="font-outfit font-semibold text-slate-900 text-base">Hiking</h4>
+            <p class="text-xs text-slate-500 mt-1 font-light">Seeking solace in the peaks</p>
+        </div>
+
+        <!-- Hobby 3 -->
+        <div class="glassmorphism rounded-2xl p-6 text-center group hover:border-slate-350 transition-all duration-300 bg-white/40">
+            <div class="w-12 h-12 rounded-xl bg-pink-500/10 text-pink-600 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            </div>
+            <h4 class="font-outfit font-semibold text-slate-900 text-base">Photography</h4>
+            <p class="text-xs text-slate-500 mt-1 font-light">Capturing micro moments</p>
+        </div>
+
+        <!-- Hobby 4 -->
+        <div class="glassmorphism rounded-2xl p-6 text-center group hover:border-slate-350 transition-all duration-300 bg-white/40">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m0-12.728l.707.707m12.728 12.728l.707.707M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h4 class="font-outfit font-semibold text-slate-900 text-base">Tea Craft</h4>
+            <p class="text-xs text-slate-500 mt-1 font-light">Brewing as a mindfulness ritual</p>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Form Section -->
+<section id="contact" class="max-w-2xl mx-auto px-6 py-16 relative z-10 border-t border-slate-200/60">
+    <div class="glassmorphism rounded-3xl p-8 border border-slate-200/50 relative bg-white/50 shadow-lg">
+        <h2 class="font-outfit font-bold text-2xl text-slate-900 mb-2 text-center tracking-tight">Drop Me A Line</h2>
+        <p class="text-slate-550 text-sm font-light text-center mb-8">Have a query or want to share a reflection? I'd love to hear from you.</p>
+        
+        <form onsubmit="submitContact(event)" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                    <label for="contact-name" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Name</label>
+                    <input type="text" id="contact-name" required class="w-full bg-white border border-slate-250 focus:border-indigo-600 rounded-xl px-4 py-3 text-sm text-slate-800 focus:outline-none transition-colors duration-300 shadow-sm">
+                </div>
+                <div>
+                    <label for="contact-email" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Email Address</label>
+                    <input type="email" id="contact-email" required class="w-full bg-white border border-slate-250 focus:border-indigo-600 rounded-xl px-4 py-3 text-sm text-slate-800 focus:outline-none transition-colors duration-300 shadow-sm">
+                </div>
+            </div>
+            <div>
+                <label for="contact-subject" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Subject</label>
+                <input type="text" id="contact-subject" required class="w-full bg-white border border-slate-250 focus:border-indigo-600 rounded-xl px-4 py-3 text-sm text-slate-800 focus:outline-none transition-colors duration-300 shadow-sm">
+            </div>
+            <div>
+                <label for="contact-message" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Message</label>
+                <textarea id="contact-message" rows="5" required class="w-full bg-white border border-slate-250 focus:border-indigo-600 rounded-xl px-4 py-3 text-sm text-slate-800 focus:outline-none transition-colors duration-300 resize-none shadow-sm"></textarea>
+            </div>
+            
+            <button type="submit" class="btn-gradient w-full py-3.5 rounded-xl text-sm font-semibold tracking-wider uppercase transition-all duration-300 text-white">
+                Send Message
+            </button>
+        </form>
+    </div>
+</section>
+
+<!-- Simple JS for contact simulation -->
+<script>
+    function submitContact(event) {
+        event.preventDefault();
+        const name = document.getElementById('contact-name').value;
+        const subject = document.getElementById('contact-subject').value;
+        
+        alert(`Thank you, ${name}! Your message regarding "${subject}" has been simulated successfully. This form is ready for a real email API or database.`);
+        event.target.reset();
+    }
+</script>
+{% endblock %}
